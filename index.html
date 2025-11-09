@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dharshini K | Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ==================== GLOBAL STYLES ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --lavender: #C9A7EB;
+            --deep-purple: #5E17EB;
+            --mid-purple: #8B5CF6;
+            --light-purple: #E9D5FF;
+            --white: #FFFFFF;
+            --dark-text: #2D1B4E;
+            --shadow: rgba(94, 23, 235, 0.2);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--lavender) 0%, var(--deep-purple) 100%);
+            color: var(--dark-text);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* ==================== NAVIGATION ==================== */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            box-shadow: 0 2px 20px var(--shadow);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 0.5rem 5%;
+            background: rgba(255, 255, 255, 0.98);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--deep-purple), var(--lavender));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--deep-purple);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--deep-purple);
+            transition: all 0.3s ease;
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 5% 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .shape:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .shape:nth-child(2) {
+            width: 60px;
+            height: 60px;
+            top: 60%;
+            left: 80%;
+            animation-delay: 2s;
+        }
+
+        .shape:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            top: 80%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-30px) rotate(180deg);
+            }
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            text-align: center;
+            z-index: 1;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 20px var(--shadow);
+        }
+
+        .hero .tagline {
+            font-size: 1.5rem;
+            color: var(--light-purple);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--white);
+            color: var(--deep-purple);
+            box-shadow: 0 5px 20px var(--shadow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px var(--shadow);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--deep-purple);
+            transform: translateY(-3px);
+        }
+
+        /* ==================== CONTAINER ==================== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 6rem 5% 4rem;
+            min-height: 100vh;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--white);
+            margin-bottom: 3rem;
+            text-shadow: 2px 2px 10px var(--shadow);
+        }
+
+        /* ==================== CARDS ==================== */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px var(--shadow);
+            transition: all 0.3s ease;
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px var(--shadow);
+        }
+
+        /* ==================== ABOUT SECTION ==================== */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .profile-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        .profile-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--lavender), var(--deep-purple));
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--white);
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        .profile-card h2 {
+            color: var(--deep-purple);
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-card .role {
+            color: var(--mid-purple);
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .bio-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        .bio-card h3 {
+            color: var(--deep-purple);
+            margin-bottom: 1rem;
+        }
+
+        .bio-card p {
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: var(--dark-text);
+        }
+
+        .traits {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .trait-badge {
+            background: linear-gradient(135deg, var(--lavender), var(--deep-purple));
+            color: var(--white);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 500;
+        }
+
+        .quote {
+            text-align: center;
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--mid-purple);
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: rgba(233, 213, 255, 0.3);
+            border-radius: 15px;
+        }
+
+        /* ==================== SKILLS SECTION ==================== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px var(--shadow);
+        }
+
+        .skill-icon {
+            font-size: 3rem;
+            color: var(--deep-purple);
+            margin-bottom: 1rem;
+        }
+
+        .skill-card h3 {
+            color: var(--deep-purple);
+            margin-bottom: 1rem;
+        }
+
+        .skill-bar {
+            background: var(--light-purple);
+            border-radius: 50px;
+            height: 10px;
+            margin-top: 1rem;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            background: linear-gradient(90deg, var(--deep-purple), var(--lavender));
+            height: 100%;
+            border-radius: 50px;
+            transition: width 1s ease;
+        }
+
+        /* ==================== PROJECTS SECTION ==================== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px var(--shadow);
+        }
+
+        .project-card h3 {
+            color: var(--deep-purple);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .project-card p {
+            color: var(--dark-text);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--deep-purple);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .project-link:hover {
+            color: var(--mid-purple);
+            gap: 0.8rem;
+        }
+
+        /* ==================== ACHIEVEMENTS SECTION ==================== */
+        .achievements-timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .achievement-item {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px var(--shadow);
+            position: relative;
+            padding-left: 4rem;
+            transition: all 0.3s ease;
+        }
+
+        .achievement-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 15px 40px var(--shadow);
+        }
+
+        .achievement-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--lavender), var(--deep-purple));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+        }
+
+        .achievement-item h3 {
+            color: var(--deep-purple);
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement-item p {
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+
+        /* ==================== RESUME SECTION ==================== */
+        .resume-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px var(--shadow);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .resume-header {
+            text-align: center;
+            border-bottom: 3px solid var(--deep-purple);
+            padding-bottom: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .resume-header h1 {
+            color: var(--deep-purple);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .resume-contact {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            color: var(--dark-text);
+        }
+
+        .resume-contact a {
+            color: var(--deep-purple);
+            text-decoration: none;
+        }
+
+        .resume-section {
+            margin-bottom: 2rem;
+        }
+
+        .resume-section h2 {
+            color: var(--deep-purple);
+            border-left: 4px solid var(--deep-purple);
+            padding-left: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .resume-section ul {
+            list-style-position: inside;
+            color: var(--dark-text);
+            line-height: 1.8;
+        }
+
+        .resume-section p {
+            line-height: 1.8;
+            color: var(--dark-text);
+        }
+
+        .download-btn {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        /* ==================== CONTACT SECTION ==================== */
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--deep-purple);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--light-purple);
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--deep-purple);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--deep-purple), var(--lavender));
+            color: var(--white);
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .social-link {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--deep-purple);
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 25px var(--shadow);
+        }
+
+        /* ==================== FOOTER ==================== */
+        footer {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem 5%;
+            text-align: center;
+            color: var(--dark-text);
+            margin-top: 4rem;
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--deep-purple), var(--lavender));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px var(--shadow);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+        }
+
+        /* ==================== SUCCESS POPUP ==================== */
+        .popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: var(--white);
+            padding: 2rem 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 50px var(--shadow);
+            z-index: 2000;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .popup.show {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1999;
+            display: none;
+        }
+
+        .popup-overlay.show {
+            display: block;
+        }
+
+        .popup i {
+            font-size: 4rem;
+            color: var(--deep-purple);
+            margin-bottom: 1rem;
+        }
+
+        .popup h3 {
+            color: var(--deep-purple);
+            margin-bottom: 0.5rem;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                flex-direction: column;
+                background: rgba(255, 255, 255, 0.98);
+                width: 70%;
+                padding: 2rem;
+                border-radius: 20px 0 0 20px;
+                box-shadow: -5px 5px 20px var(--shadow);
+                transition: right 0.3s ease;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .tagline {
+                font-size: 1.2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .resume-contact {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">DK</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#achievements" class="nav-link">Achievements</a></li>
+                <li><a href="#resume" class="nav-link">Resume</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="floating-shapes">
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+        </div>
+        <div class="hero-content">
+            <h1>Dharshini K</h1>
+            <p class="tagline">Code. Create. Inspire.</p>
+            <div class="cta-buttons">
+                <a href="#projects" class="btn btn-primary">View Projects</a>
+                <a href="#resume" class="btn btn-secondary">Download Resume</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="container" id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+            <div class="profile-card">
+                <div class="profile-photo">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h2>Dharshini K</h2>
+                <p class="role">Full-Stack Developer & UI/UX Designer</p>
+                <p style="color: var(--mid-purple); margin-top: 1rem;">
+                    <i class="fas fa-map-marker-alt"></i> Chennai, Tamil Nadu
+                </p>
+            </div>
+            <div class="bio-card">
+                <h3>Hello! 👋</h3>
+                <p>I'm Dharshini, a passionate Computer Science Engineering student pursuing M.Tech ICSE (2nd year) at Sri Sai Ram Engineering College. I aim to become a full-stack developer who merges creativity and technology to bring ideas to life. I'm also deeply interested in teaching, mentoring, and exploring AI.</p>
+                
+                <h3>Education</h3>
+                <p><strong>Sri Sai Ram Engineering College</strong><br>
+                M.Tech in Computer Science & Engineering (ICSE) – 2nd Year<br>
+                Chennai, Tamil Nadu, India</p>
+
+                <div class="traits">
+                    <span class="trait-badge">🎯 Engaged</span>
+                    <span class="trait-badge">🎨 Creative</span>
+                    <span class="trait-badge">🤝 Involved</span>
+                </div>
+
+                <div class="quote">
+                    "Code. Create. Inspire."
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="container" id="skills">
+        <h2 class="section-title">Skills & Expertise</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fas fa-palette"></i></div>
+                <h3>UI/UX Design</h3>
+                <p>Creating beautiful, user-centered designs with Figma and Canva</p>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 90%"></div>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fas fa-code"></i></div>
+                <h3>Front-End Development</h3>
+                <p>HTML, CSS, JavaScript - Building responsive web experiences</p>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 85%"></div>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fas fa-robot"></i></div>
+                <h3>AI & Python</h3>
+                <p>Exploring artificial intelligence and Python programming</p>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 75%"></div>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fas fa-comments"></i></div>
+                <h3>Communication</h3>
+                <p>Effective presentation and interpersonal skills</p>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 92%"></div>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                <h3>Mentoring & Teaching</h3>
+                <p>Passionate about sharing knowledge and guiding others</p>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 88%"></div>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fas fa-lightbulb"></i></div>
+                <h3>Problem Solving</h3>
+                <p>Creative approach to technical and design challenges</p>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 87%"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="container" id="projects">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <h3><i class="fas fa-user-tie"></i> InterVU</h3>
+                <p>AI-based Interview Preparation Platform that helps candidates practice and improve their interview skills with intelligent feedback and analysis.</p>
+                <a href="https://www.figma.com/make/gHrjlyuEA0RlzQ72wIoMLT/Venture-Journey-App-Prototype?node-id=0-1&p=f&t=VBDFpLGCZSstrQ4P-0" target="_blank" class="project-link">
+                    View Prototype <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="project-card">
+                <h3><i class="fas fa-shield-alt"></i> CredVault</h3>
+                <p>Smart credential storage and verification system that provides secure management and authentication of digital credentials with blockchain-inspired security.</p>
+                <a href="https://www.figma.com/proto/perla9DXUjnbnwBHXZwQOT/cred-vault?node-id=33-2&p=f&t=7wtJB9sbP5deguk2-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=33%3A2&show-proto-sidebar=1" target="_blank" class="project-link">
+                    View Prototype <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="project-card">
+                <h3><i class="fas fa-book"></i> Book Finder</h3>
+                <p>Promotes library usage through smart book search and personalized recommendations, making it easier for students to discover and access library resources.</p>
+                <a href="https://www.figma.com/proto/OwlSEUoxjjFzklmV7hRmGu/Book--FInder-Proto?node-id=88-40&p=f&t=7RjWvcUOi80msPXb-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=88%3A40" target="_blank" class="project-link">
+                    View Prototype <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="project-card">
+                <h3><i class="fas fa-file-alt"></i> AI Resume Analyzer</h3>
+                <p>Leverages Natural Language Processing to evaluate resumes and provide actionable improvement feedback, helping job seekers optimize their applications.</p>
+                <span class="project-link" style="color: var(--mid-purple); cursor: default;">
+                    In Development <i class="fas fa-code"></i>
+                </span>
+            </div>
+
+            <div class="project-card">
+                <h3><i class="fas fa-users"></i> SkillSync Hub</h3>
+                <p>Collaborative web application for peer learning and skill sharing, connecting students and professionals to learn and grow together.</p>
+                <span class="project-link" style="color: var(--mid-purple); cursor: default;">
+                    In Development <i class="fas fa-code"></i>
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section class="container" id="achievements">
+        <h2 class="section-title">Achievements & Roles</h2>
+        <div class="achievements-timeline">
+            <div class="achievement-item">
+                <div class="achievement-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                <h3>C Programming Student Trainer</h3>
+                <p>Conducted comprehensive C Programming training sessions for fellow students, developing teaching materials and providing hands-on guidance to enhance their programming skills.</p>
+            </div>
+
+            <div class="achievement-item">
+                <div class="achievement-icon"><i class="fas fa-hands-helping"></i></div>
+                <h3>NSS Volunteer – Gritix Event</h3>
+                <p>Actively participated as an NSS volunteer in the Gritix Event, contributing to community service initiatives and demonstrating leadership in social responsibility activities.</p>
+            </div>
+
+            <div class="achievement-item">
+                <div class="achievement-icon"><i class="fas fa-seedling"></i></div>
+                <h3>Buds Training Event Participant</h3>
+                <p>Engaged in professional development through the Buds Training Event, gaining valuable insights into personal growth, teamwork, and leadership skills.</p>
+            </div>
+
+            <div class="achievement-item">
+                <div class="achievement-icon"><i class="fas fa-star"></i></div>
+                <h3>Skill Development Club Member</h3>
+                <p>Active member of the Skill Development Club, participating in workshops, technical sessions, and collaborative projects to enhance technical and soft skills.</p>
+            </div>
+
+            <div class="achievement-item">
+                <div class="achievement-icon"><i class="fas fa-trophy"></i></div>
+                <h3>Hackathon & Contest Participant</h3>
+                <p>Participated in multiple hackathons and web development contests, applying problem-solving skills and collaborating with teams to build innovative solutions.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resume Section -->
+    <section class="container" id="resume">
+        <h2 class="section-title">Resume</h2>
+        <div class="resume-container" id="resumeContent">
+            <div class="resume-header">
+                <h1>Dharshini K</h1>
+                <div class="resume-contact">
+                    <span><i class="fas fa-envelope"></i> <a href="mailto:dharshini11214@gmail.com">dharshini11214@gmail.com</a></span>
+                    <span><i class="fas fa-map-marker-alt"></i> Chennai, Tamil Nadu</span>
+                    <span><i class="fab fa-linkedin"></i> <a href="https://linkedin.com/in/dharshini-kumaravel-184414326" target="_blank">LinkedIn Profile</a></span>
+                </div>
+            </div>
+
+            <div class="resume-section">
+                <h2>Education</h2>
+                <p><strong>M.Tech in Computer Science & Engineering (ICSE) – 2nd Year</strong><br>
+                Sri Sai Ram Engineering College, Chennai</p>
+            </div>
+
+            <div class="resume-section">
+                <h2>Technical Skills</h2>
+                <ul>
+                    <li>UI/UX Design (Figma, Canva)</li>
+                    <li>HTML, CSS, JavaScript</li>
+                    <li>Python (Basic), AI Concepts</li>
+                    <li>Responsive Web Design</li>
+                </ul>
+            </div>
+
+            <div class="resume-section">
+                <h2>Soft Skills</h2>
+                <ul>
+                    <li>Presentation & Communication</li>
+                    <li>Teaching & Mentoring</li>
+                    <li>Teamwork & Leadership</li>
+                    <li>Creative Problem Solving</li>
+                </ul>
+            </div>
+
+            <div class="resume-section">
+                <h2>Projects</h2>
+                <p><strong>InterVU</strong> – AI-based Interview Preparation Platform<br>
+                <strong>CredVault</strong> – Smart credential storage and verification system<br>
+                <strong>Book Finder</strong> – Library usage promotion through smart search<br>
+                <strong>AI Resume Analyzer</strong> – NLP-based resume evaluation tool<br>
+                <strong>SkillSync Hub</strong> – Collaborative peer learning platform</p>
+            </div>
+
+            <div class="resume-section">
+                <h2>Achievements & Roles</h2>
+                <ul>
+                    <li>C Programming Trainer</li>
+                    <li>NSS Volunteer (Gritix Event, Buds Training)</li>
+                    <li>Skill Development Club Member</li>
+                    <li>Hackathon Participant</li>
+                </ul>
+            </div>
+
+            <div class="resume-section">
+                <h2>Career Objective</h2>
+                <p>To become a Full Stack Developer and UI/UX Engineer integrating creativity and technology to design impactful digital experiences.</p>
+            </div>
+
+            <div class="resume-section">
+                <h2>Interests</h2>
+                <p>Designing • Exploring AI • Mentoring • Coding Challenges • Innovation</p>
+            </div>
+
+            <div class="download-btn">
+                <button class="btn btn-primary" onclick="downloadResume()">
+                    <i class="fas fa-download"></i> Download Resume (PDF)
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="container" id="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-container">
+            <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                    <label for="name"><i class="fas fa-user"></i> Name</label>
+                    <input type="text" id="name" name="name" required placeholder="Enter your name">
+                </div>
+
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="email" name="email" required placeholder="Enter your email">
+                </div>
+
+                <div class="form-group">
+                    <label for="message"><i class="fas fa-comment"></i> Message</label>
+                    <textarea id="message" name="message" required placeholder="Enter your message"></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i> Send Message
+                </button>
+            </form>
+
+            <div class="social-links">
+                <a href="https://linkedin.com/in/dharshini-kumaravel-184414326" target="_blank" class="social-link">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="https://github.com" target="_blank" class="social-link">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="mailto:dharshini11214@gmail.com" class="social-link">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Dharshini K | Designed with 💜</p>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Success Popup -->
+    <div class="popup-overlay" id="popupOverlay"></div>
+    <div class="popup" id="popup">
+        <i class="fas fa-check-circle"></i>
+        <h3>Message Sent!</h3>
+        <p>Thank you for reaching out. I'll get back to you soon!</p>
+    </div>
+
+    <script>
+        // ==================== NAVIGATION ==================== 
+        const navbar = document.getElementById('navbar');
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        const navLinkItems = document.querySelectorAll('.nav-link');
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu on link click
+        navLinkItems.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Active nav link on scroll
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinkItems.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // ==================== SMOOTH SCROLL ==================== 
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // ==================== SCROLL TO TOP ==================== 
+        const scrollTop = document.getElementById('scrollTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollTop.classList.add('visible');
+            } else {
+                scrollTop.classList.remove('visible');
+            }
+        });
+
+        scrollTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // ==================== SKILL BARS ANIMATION ==================== 
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const progressBars = entry.target.querySelectorAll('.skill-progress');
+                    progressBars.forEach(bar => {
+                        const width = bar.style.width;
+                        bar.style.width = '0';
+                        setTimeout(() => {
+                            bar.style.width = width;
+                        }, 100);
+                    });
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        const skillsSection = document.getElementById('skills');
+        if (skillsSection) {
+            observer.observe(skillsSection);
+        }
+
+        // ==================== CONTACT FORM ==================== 
+        const contactForm = document.getElementById('contactForm');
+        const popup = document.getElementById('popup');
+        const popupOverlay = document.getElementById('popupOverlay');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Show success popup
+            popup.classList.add('show');
+            popupOverlay.classList.add('show');
+
+            // Reset form
+            contactForm.reset();
+
+            // Hide popup after 3 seconds
+            setTimeout(() => {
+                popup.classList.remove('show');
+                popupOverlay.classList.remove('show');
+            }, 3000);
+        });
+
+        // Close popup on overlay click
+        popupOverlay.addEventListener('click', () => {
+            popup.classList.remove('show');
+            popupOverlay.classList.remove('show');
+        });
+
+        // ==================== DOWNLOAD RESUME ==================== 
+        function downloadResume() {
+            // Create a simple text version for download
+            const resumeText = `
+DHARSHINI K
+Email: dharshini11214@gmail.com
+Location: Chennai, Tamil Nadu
+LinkedIn: linkedin.com/in/dharshini-kumaravel-184414326
+
+EDUCATION
+M.Tech in Computer Science & Engineering (ICSE) – 2nd Year
+Sri Sai Ram Engineering College, Chennai
+
+TECHNICAL SKILLS
+• UI/UX Design (Figma, Canva)
+• HTML, CSS, JavaScript
+• Python (Basic), AI Concepts
+• Responsive Web Design
+
+SOFT SKILLS
+• Presentation & Communication
+• Teaching & Mentoring
+• Teamwork & Leadership
+• Creative Problem Solving
+
+PROJECTS
+InterVU – AI-based Interview Preparation Platform
+CredVault – Smart credential storage and verification system
+Book Finder – Library usage promotion through smart search
+AI Resume Analyzer – NLP-based resume evaluation tool
+SkillSync Hub – Collaborative peer learning platform
+
+ACHIEVEMENTS & ROLES
+– C Programming Trainer
+– NSS Volunteer (Gritix Event, Buds Training)
+– Skill Development Club Member
+– Hackathon Participant
+
+CAREER OBJECTIVE
+To become a Full Stack Developer and UI/UX Engineer integrating creativity and technology to design impactful digital experiences.
+
+INTERESTS
+Designing • Exploring AI • Mentoring • Coding Challenges • Innovation
+            `;
+
+            const blob = new Blob([resumeText], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Dharshini_K_Resume.txt';
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+
+            // Show success message
+            alert('Resume downloaded successfully! For a PDF version, please use your browser\'s Print to PDF feature.');
+        }
+
+        // ==================== FADE IN ANIMATION ==================== 
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.card, .skill-card, .project-card, .achievement-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            fadeObserver.observe(el);
+        });
+
+        // ==================== PREVENT FORM RESUBMISSION ====================
+        if (window.history.replaceState) {
+            window.history.replaceState(null, null, window.location.href);
+        }
+    </script>
+</body>
+</html>
